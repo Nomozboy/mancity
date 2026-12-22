@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,14 +21,20 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-4#e_)6(=u9*x_qwe=&cpqcdjhdh3c**g*+gup*!b(k77ja=yj&'
+# Set the DJANGO_SECRET_KEY environment variable on the server. The value
+# below is only a placeholder for running the project on your own computer
+# and must never be used on a live site.
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-local-dev-only-do-not-use-in-production',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
-# DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = ['.pythonanywhere.com', '127.0.0.1', 'Localhost']
-# ALLOWED_HOSTS =[]
+ALLOWED_HOSTS = os.environ.get(
+    'DJANGO_ALLOWED_HOSTS', '.pythonanywhere.com,127.0.0.1,localhost'
+).split(',')
 
 
 # Application definition
